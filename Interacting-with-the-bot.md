@@ -1,0 +1,372 @@
+You run commands by sending
+
+    !!/commandName [commandArg0, [commandArg1, [...]]]
+In a chatroom where the bot is present.
+
+For example:
+
+    !!/listcommands
+
+Will print something like this:
+
+    @yourUsername Available commands: help, live, die, forget, ban, unban, regex, jquery, choose, online, user, listcommands, define, norris, urban, parse, tell, mdn, get, learn, hang, roll, spec, todo
+
+The `!!`, specified in `bot.invocationPattern`, is how you get the bot's attention. It looks at your message, line by line, and if a line starts with the invocation pattern, the bot reacts to that line.
+
+The `/` signifies "the following is a command". With the `/`, the bot tries to get the command desired, and call it with the given arguments. It then sends the result of the command to the user. If no command matching that name is found, it tries to find command names which look similar. Command-names are case insensitive.
+
+Lacking the `/`, the bot tries to match the message against a series of regular-expressions, specified in `bot.listeners`. If a match is found, it executes the pairing callback, and like a command, relays the result to the user.
+
+If no match is found, it prints out a semi-helpful error message: Y U NO MAEK SENSE!?
+
+# The commands
+
+## help
+
+    !!/help [cmdName]
+
+When called with no arguments, it returns with a link to this Wiki page.
+When called with an argument, a `cmdName`, it displays a help message for the specific commands (or a default message if not help message exists for that command.)
+
+    !!/help
+    @awesomesauce [in the making...]
+
+    !!/help spec
+    @awesomesauce spec: Find a section in the ES5 spec
+    !!/help help
+    @awesomesauce No info is available on command help
+
+## live
+
+    !!/live
+
+(Special permission needed to use) Resurrects the bot if it's dead.
+
+    assuming the bot is dead:
+    @awesomesauce And on this day, you shall paint eggs for a giant bunny.
+    oh the things I do with words
+    assuming the bot is alive:
+    @awesomesauce I'm not dead! Honest!
+
+## die
+
+    !!/die
+
+(Special permission needed to use) Murders the bot. Since it's dead, it can't respond.
+
+## forget
+
+    !!/forget cmdName
+
+Have the bot forget `cmdName`. You may have to have permission to forget certain commands. Once a command is forgotten, it cannot be un-forgotten (unless, of course, it is `/learn`ed.)
+
+    assuming you have permission:
+    !!/forget hang
+    @awesomesauce Command hang forgotten.
+    
+    if you do not have permission:
+    !!/forget hang
+    @awesomesauce You are not authorized to delete the command hang
+
+## ban
+
+    !!/ban [list-of-userids-or-usernames]
+
+(Special permission required to use) Have the bot not respond to any query a specified user sends. Note, that a username will only map to a userid iff that user is in the same room as the bot (error message given if it could not be mapped.)
+TODO: make this a real documentation
+
+## unban
+
+    !!/unban [lists-of-userids-or-usernames]
+
+(Special permission required to use) Remove specified user(s) from the banlist. Same username=>userid mapping rules apply as in `/ban` and `/user`
+
+## regex
+
+    !!/regex text regex [flags]
+
+Prints the result of matching `regex` (a regular exression) against `text`, CSV style.
+
+    !!/regex "I love explosions" "I love (\w+)"
+    @awesomesauce I love explosions, explosions
+    first part is the whole match ($0), afterwards appear the capturing groups ($1, $2, ...)
+
+## jquery
+
+    !!/jquery arg0 [, arg1[, arg2...]
+
+Give a series of links to the specified jquery properties, after trying to guess what you *really* meant by each one. If it can't guess what you meant, it sends a link to the jquery search page.
+
+For starters, it replaces `$` with `jQuery`.
+
+`jQuery.ajax === ajax`, both produce http://api.jquery.com/jQuery.ajax
+
+`jQuery.fn.animate === animate`, both produce http://api.jquery.com/animate
+
+There is a detailed explanation on the mapping done in the jquery command source code (at the time of writing, it's in `/source/commands.js`, search for `jquery :` or `function jquery`.)
+
+## choose
+
+    !!/choose option0 [, option1 [, option2 [,...]]]
+
+Make the bot choose an option for you.
+
+    !!/choose "go to sleep" "eat food" "do work"
+    will result in one of the following, semi-randomly:
+    go to sleep
+    eat food
+    do work
+
+## online
+
+    !!/online
+
+Displays a CSV list of the users currently present in the bot's main chatroom. Not sure how this is helpful.
+
+    for instance:
+    !!/online
+    @awesomesauce El Chopekabre, Bigfoot, Darth Vader, yo mama
+
+## user
+
+    !!/user [usrid|username=yourUsrid]
+
+Replied directly to the message with a link to the user profile. Defaults to your own userid. The bot tries to map a username to a userid by inspecting the main chatroom it's in. It prints an error message if no pairing is found.
+
+    assuming your usrid is 1337
+    !!/user
+    :msgid http://stackoverflow.com/users/1337
+    which will one-box in SO chat into the user profile
+
+    !!/user 42
+    :msgid http://stackoverflow.com/users/42
+    assuming he is in the room
+    !!/user Esailija
+    :msgid http://stackoverflow.com/users/995876
+
+    !!/user tooSexyForThisChat
+    @awesomesauce Can't find user tooSexyForThisChat in this chatroom.
+
+## listcommands
+TODO: Document. Fever is high, the hour is late, this came out a lame song, C Am F G
+
+## define
+
+    !!/define something
+
+Gives you the definition of `something`. By default, it responds to your message, not Uses the wonderful [DuckDuckGo api.](http://api.duckduckgo.com/)
+
+    !!/define justice
+    :1337 justice: The principle of moral rightness; equity. (source)
+    where source is a link to the definition page, in this case:
+     http://www.thefreedictionary.com/_/search.aspx?pid=aff18&word=justice
+
+## norris
+
+    !!/norris
+
+Have a bot tell you a Chuck Norris joke! Uses the [Internet Chuck Norris Database.](http://www.icndb.com/api/)
+
+    one answer might be:
+    !!/norris
+    @awesomesauce No one has ever pair-programmed with Chuck Norris and lived to tell about it.
+
+## urban
+TODO: Document
+
+## parse
+TODO: Document, move most `/learn` stuff here
+
+## tell
+
+    !!/tell usrName|msgid cmdName [commandArg0, [commandArg1, [...]]]
+
+Executes the command `cmdName`, and have the output be a reply to either a user or a specific message.
+
+    !!/tell Thor listcommands
+    !!/tell 253961 mdn Date.parse
+
+    will output something like this:
+    @Thor Available commands: help, live, die, forget, define, mdn, jquery, online, user, listcommands, get, learn
+    :253961 https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Date/parse
+
+**NOTE:** For bot-safety reasons, there are several commands which cannot be executed via `tell`. At the time of writing, they are `tell` and `forget`.
+
+## mdn
+TODO: Document
+
+## get
+
+    !!/get getterName [range [userid]]
+
+    or, to be more descriptive:
+    !!/get answer|question [first|last [userid]]
+
+    The following provide the same result, assuming your userid is 1337:
+    !!/get answer
+    !!/get answer last 1337
+    !!/get answer 1337
+    Which is a link to the latest answer by user 1337, at the time of writing:
+    :msgid http://stackoverflow.com/questions/9360564/is-there-a-good-cpan-module-to-implement-state-machines-when-parsing-text/9364073#9364073
+
+#### getterName
+Name of what you wish to get. Valid values are `answer` and `question`.
+
+#### range
+The "range" specifier of what you wish to get. Valid values: `first`, `last` and `between`.
+
+If `between` is specified, then the next two arguments should be the beginning date, and the end date, as such:
+
+    !!/get getterName between "beginning date" "end date" [userid]
+
+Both dates are supposed to be valid strings, which can be parsed by `Date.parse`
+
+#### userid
+The userid of the user from which you wish to get. Defaults to your own.
+
+## learn
+
+    !!/learn commandName outputPattern [inputRegex]
+
+    !!/learn greet "Hello, $0!" \w+
+
+#### commandName
+An alphanumeric, dash - and underscore _ string, self explanatory
+
+### outputPattern
+A string, which can contain some special variables:
+
+#### Matched groups
+`$0, $1, ..., $n` for the capture-groups you specified in `inputRegex`
+
+#### Filler variables
+Special variables defined by the bot.
+
+* `$who` The name of the user who sent the message
+* `$someone` The name of a random, recently active user
+* `$digit` A random digit between 0-9
+
+#### Filler functions
+Special macros defined by the bot.
+
+* `$encode(string)` Encodes `string` to be fit for use in URIs
+* `$rand(min=0, max=100)` Generates a random variable between `min` and `max`. If given only one argument, it is assumed to be `max`.
+
+#### Message object variables
+Objects used by SO when passing messages around.
+
+* `content` Message content
+* `event_type` Speaks for itself - will be 1 (new message) or 2 (edited message)
+* `id` ?
+* `message_id` Number identifying a single message
+* `room_id` Room id
+* `room_name` Room name
+* `time_stamp` Do I have to explain these?
+* `user_id` I mean, they're so obvious,
+* `user_name` aren't they?
+
+### inputRegex
+A regular expression, which will be matched against the command arguments.
+
+Defaults to `.*`
+
+## hang
+
+    !!/hang [guess]
+
+Starts a Hangman game. If there is no game running, calling this command in any form will start a new game. If a game is running, then it accepts a single argument as your guess. Error messages included.
+You have 6 guesses before you lose.
+
+## todo
+
+    !!/todo get|add|remove item0|[count [, item1 [...]]]
+
+A personal todo list.
+
+### get
+
+    !!/todo get [count]
+
+	Grab the first two items:
+	!!/todo get 2
+	Grab all the items:
+	!!/todo get
+
+### add
+
+	!!/todo add item0 [, item1 [,...]]
+
+	Add an item to your todo list:
+	!!/todo add eat
+	Make sure to wrap values with spaces in quotes:
+	!!/todo add "eat apple"
+
+	Insert several items at once:
+	!!/todo add "eat apple" "go to bathroom" floss
+
+### remove
+
+    !!/todo remove index0 [, index1 [,...]]
+	(index is 1-based)
+
+	Remove the 1st item:
+	!!/todo remove 1
+
+	Remove the 3rd and 4th:
+	!!/todo remove 3 4
+
+Once an item is removed, it cannot be restored.
+
+## roll
+
+    !!/roll DnD-roll-notation
+
+Rolls dice based on the DnD dice-roll notation:
+
+    MdN = roll M N-sided dice
+
+You can apply arithmetic operators `+-*/` to rolls as well:
+
+    MdN + X
+    MdN / X
+
+And so on.
+`X` can either be a number, or another roll:
+
+    MdN - YdX
+    MdN * YdX
+
+etc. The `d` operator has the highest precedence of all operators, followed (of course) by `*/` and then `+-`.
+
+    !!/roll 1d6
+    @awesomesauce 5 => 5
+    first comes a CSV list of rolls, then a =>, and then the overall total
+
+    !!/roll 1+1*0
+    @awesomesauce => 1
+    !!/roll 1/2d8-8
+    @awesomesauce 5,8 => -7.923076923076923
+    since d has the highest precedence, 2d8 is rolled and then summed first:
+      1/13-8
+      0.07692307692307693-8
+      -7.923076923076923
+
+**NOTE:** Some limitations
+
+    the d operator is not chainable
+    !!/roll 1d6d8
+    :1337 Could not process input. Error: Unexpected unchainable operator d on column 3
+    of course, these so-called regular people would think column 3 is a 6, but you start counting from 0, right?
+
+    the LHS of d, the roll-count, cannot exceed 100
+    !!/roll 1337d1
+    :1337 Could not process input. Error: Maximum roll count is 100
+
+    division by zero is impossibru
+    !!/roll 1/0
+    :1337 Could not process input. Error: Division by 0
+
+## spec
+TODO: document
+
+I'm not very good at writing README files.
