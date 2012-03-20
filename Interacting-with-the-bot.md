@@ -154,7 +154,7 @@ TODO: Document. Fever is high, the hour is late, this came out a lame song, C Am
 
     !!/define something
 
-Gives you the definition of `something`. By default, it responds to your message, not Uses the wonderful [DuckDuckGo api.](http://api.duckduckgo.com/)
+Gives you the definition of `something`. By default, it responds to your message (`:msgid`), not to you the user (`@usrname`). Uses the wonderful [DuckDuckGo api.](http://api.duckduckgo.com/)
 
     !!/define justice
     :1337 justice: The principle of moral rightness; equity. (source)
@@ -172,7 +172,16 @@ Have a bot tell you a Chuck Norris joke! Uses the [Internet Chuck Norris Databas
     @awesomesauce No one has ever pair-programmed with Chuck Norris and lived to tell about it.
 
 ## urban
-TODO: Document
+
+    !!/urban something
+
+Fetches the [urban dictionary](http://urbandictionary.com) definition of `something`, or a very clever error message if nothing is found.
+
+    !!/urban toast
+    @awesomesauce [toast](toast.urbanup.com/256104): Destroyed, terminated, ceased functioning, ended abruptedly by external forces
+
+    !!/urban 1247hnf1389
+    @awesomesauce Y U NO MAEK SENSE!!!???!!?11 No results. 
 
 ## parse
 TODO: Document, move most `/learn` stuff here
@@ -367,6 +376,15 @@ etc. The `d` operator has the highest precedence of all operators, followed (of 
     :1337 Could not process input. Error: Division by 0
 
 ## spec
-TODO: document
+
+    !!/spec something
+
+Searches the [informal ES5 spec](http://es5.github.com/) section titles for `something`.
+
+    !!/spec null
+    @awesomesauce [4.3.11 null value](http://es5.github.com/#x4.3.11), [4.3.12 Null type](http://es5.github.com/#x4.3.12), [7.8.1 Null Literals](http://es5.github.com/#x7.8.1), [8.2 The Null Type](http://es5.github.com/#x8.2)
+
+    !!/spec monkey
+    @awesomesauce monkey could not be found in spec
 
 I'm not very good at writing README files.
