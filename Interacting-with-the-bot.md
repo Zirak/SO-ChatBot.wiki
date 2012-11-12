@@ -411,15 +411,31 @@ Displays a list of known units. Just the units. No explanations. If you don't kn
     @Zirak C, F, K, m, f, km, mm, i, d, r, g, lb
 
 ## nudge
-TODO
+
+    !!/nudge interval message
+    !!nudge interval message
+(apologies in advance if I write `nudge` as `nude`) Registers the bot to send you `message` after `interval` minutes. This is a very amnesic feature, as it forgets all nudges registered when the refreshes. Yes, I know, it sucks, needs to be fixed or some shit.
+
+Alternative listener syntax:
+
+    !!nudge|remind|poke me? in? interval message
 
 ## ring
-TODO
+TODO, possibly remove command since it's useless
 
 ## beautify
-TODO
+
+    !!/beautify msgid [language=js]
+Beautifies the message corresponding to `msgid`, according to the language.
+
+    !!/beautify usrname [language=js]
+Grabs the user's last message and work with that.
+
+This command works with the DOM, so the bot owner's main window is the only one accessible. Furthermore, it doesn't work on arbitrary messages, but on messages available in the DOM. Will most likely be unavailable when (if) the bot moves to the server.
 
 ## google
-TODO
+
+    !!/google query
+Returns the first 3 results of googling `query`. Note that the query is passed verbatim, so you can go wild on query modifiers (like `site:`, `inurl:`, quoting, etc.)
 
 I'm not very good at writing documentation.
