@@ -9,7 +9,7 @@ For example:
 
 Will print something like this:
 
-    @yourUsername Available commands: help, live, die, forget, ban, unban, regex, jquery, choose, online, user, listcommands, define, norris, urban, parse, tell, mdn, get, learn, hang, roll, spec, todo
+    @yourUsername Available commands: help, listen, live, die, forget, ban, unban, regex, jquery, choose, user, listcommands, define, norris, urban, parse, tell, mdn, get, google, spec, ring, hang, convert, learn, todo, stat, nudge, roll, beautify
 
 The `!!`, specified in `bot.invocationPattern`, is how you get the bot's attention. It looks at your message, line by line, and if a line starts with the invocation pattern, the bot reacts to that line.
 
@@ -117,16 +117,6 @@ Make the bot choose an option for you.
     eat food
     do work
 
-## online
-
-    !!/online
-
-Displays a CSV list of the users currently present in the bot's main chatroom. Not sure how this is helpful.
-
-    for instance:
-    !!/online
-    @awesomesauce El Chopekabre, Bigfoot, Darth Vader, yo mama
-
 ## user
 
     !!/user [usrid|username=yourUsrid]
@@ -148,7 +138,7 @@ Replied directly to the message with a link to the user profile. Defaults to you
     @awesomesauce Can't find user tooSexyForThisChat in this chatroom.
 
 ## listcommands
-TODO: Document. Fever is high, the hour is late, this came out a lame song, C Am F G
+Lists the commands. Whoop friggin doop.
 
 ## define
 
@@ -157,9 +147,7 @@ TODO: Document. Fever is high, the hour is late, this came out a lame song, C Am
 Gives you the definition of `something`. By default, it responds to your message (`:msgid`), not to you the user (`@usrname`). Uses the wonderful [DuckDuckGo api.](http://api.duckduckgo.com/)
 
     !!/define justice
-    :1337 justice: The principle of moral rightness; equity. (source)
-    where source is a link to the definition page, in this case:
-     http://www.thefreedictionary.com/_/search.aspx?pid=aff18&word=justice
+    :1337 justice: The principle of moral rightness; equity. (source)[http://www.thefreedictionary.com/_/search.aspx?pid=aff18&word=justice)
 
 ## norris
 
@@ -175,16 +163,41 @@ Have a bot tell you a Chuck Norris joke! Uses the [Internet Chuck Norris Databas
 
     !!/urban something
 
-Fetches the [urban dictionary](http://urbandictionary.com) definition of `something`, or a very clever error message if nothing is found.
+Fetches the [urban dictionary](http://urbandictionary.com) definition of `something`.
 
     !!/urban toast
     @awesomesauce [toast](toast.urbanup.com/256104): Destroyed, terminated, ceased functioning, ended abruptedly by external forces
 
-    !!/urban 1247hnf1389
-    @awesomesauce Y U NO MAEK SENSE!!!???!!?11 No results. 
-
 ## parse
-TODO: Document, move most `/learn` stuff here
+Parses the argument according to the bot's mini-macro abilities. Each function (variables are functions taking no arguments) looks like: `$name(argument0, argument1, ...)`; all arguments are optional, but if you pass in invalid stuff, don't expect it to go the extra mile.
+
+TODO: Do a better job. Show examples or shit.
+
+### Macros
+Functions defined by the bot.
+
+* `$who` The name of the user who sent the message
+* `$someone` The name of a random, recently active user
+* `$digit` A random digit between 0-9
+
+* `$encode(string)` Encodes `string` to be fit for use in URIs
+* `$rand(min=0, max=100)` Generates a random variable between `min` and `max`. If given only one argument, it is assumed to be `max`.
+
+### Message object content
+Objects used by SO when passing messages around.
+
+* `content` Message content
+* `event_type` Speaks for itself - will be 1 (new message) or 2 (edited message)
+* `id` ?
+* `message_id` Number identifying a single message
+* `room_id` Room id
+* `room_name` Room name
+* `time_stamp` Do I have to explain these?
+* `user_id` I mean, they're so obvious,
+* `user_name` aren't they?
+
+### Extra macros
+The command internally accepts more macros (for instance, in `/learn`.) Can't document those in here.
 
 ## tell
 
@@ -196,13 +209,16 @@ Executes the command `cmdName`, and have the output be a reply to either a user 
     !!/tell 253961 mdn Date.parse
 
     will output something like this:
-    @Thor Available commands: help, live, die, forget, define, mdn, jquery, online, user, listcommands, get, learn
+    @Thor Available commands: help, listen, live, die, forget, ban, unban, regex, jquery, choose, user, listcommands, define, norris, urban, parse, tell, mdn, get, google, spec, ring, hang, convert, learn, todo, stat, nudge, roll, beautify
     :253961 https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Date/parse
 
 **NOTE:** For bot-safety reasons, there are several commands which cannot be executed via `tell`. At the time of writing, they are `tell` and `forget`.
 
 ## mdn
-TODO: Document
+Fetches an [mdn](https://developer.mozilla.org/en-US/) link.
+
+    !!/mdn search
+    @Zirak [search - JavaScript | MDN](https://developer.mozilla.org/en-US/docs/JavaScript/Reference/Global_Objects/String/search)
 
 ## get
 
@@ -243,36 +259,7 @@ The userid of the user from which you wish to get. Defaults to your own.
 An alphanumeric, dash - and underscore _ string, self explanatory
 
 ### outputPattern
-A string, which can contain some special variables:
-
-#### Matched groups
-`$0, $1, ..., $n` for the capture-groups you specified in `inputRegex`
-
-#### Filler variables
-Special variables defined by the bot.
-
-* `$who` The name of the user who sent the message
-* `$someone` The name of a random, recently active user
-* `$digit` A random digit between 0-9
-
-#### Filler functions
-Special macros defined by the bot.
-
-* `$encode(string)` Encodes `string` to be fit for use in URIs
-* `$rand(min=0, max=100)` Generates a random variable between `min` and `max`. If given only one argument, it is assumed to be `max`.
-
-#### Message object variables
-Objects used by SO when passing messages around.
-
-* `content` Message content
-* `event_type` Speaks for itself - will be 1 (new message) or 2 (edited message)
-* `id` ?
-* `message_id` Number identifying a single message
-* `room_id` Room id
-* `room_name` Room name
-* `time_stamp` Do I have to explain these?
-* `user_id` I mean, they're so obvious,
-* `user_name` aren't they?
+A string passed to `/parse` (see above for doc), with the matched groups (`$0, $1, ...` for the capture-groups in `inputRegex`) as the extra variables.
 
 ### inputRegex
 A regular expression, which will be matched against the command arguments.
@@ -387,4 +374,52 @@ Searches the [informal ES5 spec](http://es5.github.com/) section titles for `som
     !!/spec monkey
     @awesomesauce monkey could not be found in spec
 
-I'm not very good at writing README files.
+## listen
+Forwards the message to the listen API (as if called without the /).
+
+    !!/listen give me a lick
+    @Zirak Mmmm! you taste just like raisin
+    //is equivalent to
+    !!give me a lick
+
+Created as a way to use `/tell` with listeners.
+
+## stat
+
+    !!/stat [usrid=yourOwnUsrid] [extended]
+    !!/stat
+    [Amaan Cheval](http://stackoverflow.com/users/401137/amaan-cheval) has 4542 reputation, earned 0 rep today, asked 8 questions, gave 203 answers, for a q:a ratio of 8:203.
+    !!/stat 401137 extended
+    [Amaan Cheval](http://stackoverflow.com/users/401137/amaan-cheval) has 4542 reputation, earned 0 rep today, asked 8 questions, gave 203 answers, for a q:a ratio of 8:203.
+    avg. rep/post: 21.526066350710902, 2 gold badges, 10 silver badges and 27 bronze badges.
+
+Gives useless stats about a user. Omit first argument to get your own, pass a 2nd argument `extended` (must be that word) for extended stats. Doing `/stat extended` will look for a user called `extended`, so if you pass that, include an identifier.
+
+## convert
+
+    !!/convert [number][unit]
+Converts a unit of measurement to its counterparts (e.g. degrees to radians.) Units are case-sensitive (e.g. `F` is Farrenheit, `f` is feet, and `c` does not map to `C` (Celsius).)
+
+    !!/convert list
+Displays a list of known units. Just the units. No explanations. If you don't know what the units mean, you probably don't need them, or you can experiment and see.
+
+    !!/convert 100C
+    @Zirak 212F, 373.15K
+    !!/convert 100m
+    @Zirak 328.0839f
+    !!/convert list
+    @Zirak C, F, K, m, f, km, mm, i, d, r, g, lb
+
+## nudge
+TODO
+
+## ring
+TODO
+
+## beautify
+TODO
+
+## google
+TODO
+
+I'm not very good at writing documentation.
