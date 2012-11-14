@@ -5,7 +5,7 @@ The bot (from hereforth referred to as Horse Lime) can react to interactions in 
     and this is a command (notice the / prefix):
     !!/give me soup
 
-==Commands==
+##Commands##
 Best shown by example:
 
     //signature
@@ -52,7 +52,7 @@ Now, the `permissions` value is probably horribly explained, so here are some ex
     //either simply omit that property, or:
     permissions : {}
 
-===Listeners==
+##Listeners##
 Listeners are regular-expressions trying to match the user's input. For instance, to give the horse a lick:
 
     !!give the horse a lick
@@ -66,7 +66,7 @@ When the bot sees something isn't a command or any other prefix-having functiona
 
 That adds a callback called whenever the input matches `regex`. The callback accepts one argument: The `Message` object (will be discussed later on), with a special `matches` property, containing the capturing groups of the regex (`msg.matches[0]` is the whole match, `.matches[1]` is the first capturing group and so forth.)
 
-==The Message object==
+##The Message object##
 Every command and listener receive this as the first argument. It's an object wrapper around the user's message containing useful functions for formatting and replying. It also wraps around whatever object the bot received while getting the input. That object has (or at least should have) information regarding the sender's username, id, the message id and the room it was in.
 
  Without further ado, here's its method list:
@@ -88,7 +88,7 @@ Every command and listener receive this as the first argument. It's an object wr
     //you will see it ass
     I love pancakes
 
-===`parse`===
+###`parse`###
 
     parse( text, map )
 I'd love to go into a description, but I suck. So see the examples [here](http://tinkerbin.com/rdDMOC0e) until I can find a way to intelligibly explain it.
