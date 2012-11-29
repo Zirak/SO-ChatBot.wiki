@@ -251,9 +251,9 @@ The userid of the user from which you wish to get. Defaults to your own.
 
 ## learn
 
-    !!/learn commandName outputPattern [inputRegex]
-
+    !!/learn commandName outputPattern [inputRegex [description]
     !!/learn greet "Hello, $0!" \w+
+    !!/learn greet 'Hello, $0!' \w+ 'summons the lord'
 
 #### commandName
 An alphanumeric, dash - and underscore _ string, self explanatory
@@ -265,6 +265,9 @@ A string passed to `/parse` (see above for doc), with the matched groups (`$0, $
 A regular expression, which will be matched against the command arguments.
 
 Defaults to `.*`
+
+### description
+Optional. Additional info displayed when the command is `/help`ed.
 
 ## hang
 
