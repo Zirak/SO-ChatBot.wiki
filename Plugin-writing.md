@@ -71,9 +71,9 @@ Every command and listener receive this as the first argument. It's an object wr
 
  Without further ado, here's its method list:
 
-* `respond(text)` - (horrible name) sends `text` to chat without any additional formatting.
-* `reply(text, username)` - sends `text` to chat and add user-reply formatting (e.g. in SO chat, `@username text`) If `username` is not given, it sends it to whoever triggered the bot.
-* `directreply(text, msgid)` - sends `text` as a reply to a specific message (e.g. in SO chat, `:msgid text`) If `msgid` is not given, send it to the message who triggered the bot.
+* `send(text)` - sends `text` to chat without any additional formatting.
+* `reply(text)` - sends `text` to chat as a reply to the triggering user (e.g. in SO chat, `@username text`)
+* `directreply(text)` - sends `text` as a reply to the triggering message (e.g. in SO chat, `:msgid text`)
 * `parse(text, map)` - parses `text` for space-delimited, quote-grouped arguments. this will be discussed in greater detail after this list.
 * `exec(regex)` - internal, used for listeners
 * `findUserId(username)` - returns the user-id corresponding to `username`
