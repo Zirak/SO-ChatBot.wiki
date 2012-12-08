@@ -278,7 +278,7 @@ You have 6 guesses before you lose.
 
 ## todo
 
-    !!/todo get|add|remove item0|[count [, item1 [...]]]
+    !!/todo get|add|rm item0|[count [, item1 [...]]]
 
 A personal todo list.
 
@@ -303,18 +303,16 @@ A personal todo list.
 	Insert several items at once:
 	!!/todo add "eat apple" "go to bathroom" floss
 
-### remove
+### rm
 
-    !!/todo remove index0 [, index1 [,...]]
-	(index is 1-based)
+    !!/todo rm index0 [, index1 [,...]]
+    (index is 0-based)
 
-	Remove the 1st item:
-	!!/todo remove 1
+    Remove the 1st item:
+    !!/todo rm 0
 
-	Remove the 3rd and 4th:
-	!!/todo remove 3 4
-
-Once an item is removed, it cannot be restored.
+    Remove the 3rd and 4th:
+    !!/todo rm 2 3
 
 ## roll
 
