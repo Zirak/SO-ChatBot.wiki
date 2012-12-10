@@ -21,6 +21,15 @@ If no match is found, it prints out a semi-helpful error message: Y U NO MAEK SE
 
 # The commands
 
+## First, a note on community commands...
+Some commands will be annotated as requiring special privileges, so only bot-owners can use them. However, if enough (more than 2) non-privileged users execute "community" or "communal" commands, they will still execute.
+
+Those commands are:
+* `/ban`
+* `/die`
+
+Now, take a seat and enjoy the show.
+
 ## help
 
     !!/help [cmdName]
