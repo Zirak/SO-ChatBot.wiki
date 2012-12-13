@@ -11,11 +11,17 @@ Will print something like this:
 
     @yourUsername Available commands: help, listen, live, die, forget, ban, unban, regex, jquery, choose, user, listcommands, define, norris, urban, parse, tell, mdn, get, google, spec, ring, hang, convert, learn, todo, stat, nudge, roll, beautify
 
-The `!!`, specified in `bot.invocationPattern`, is how you get the bot's attention. It looks at your message, line by line, and if a line starts with the invocation pattern, the bot reacts to that line.
+The `!!` is how you get the bot's attention. It looks at your message, line by line, and if a line starts with the invocation pattern, the bot reacts to that line. Do note that `!!` is simply the default, but it can be changed - for instance, in the online demo, you don't need to provide a prefix at all.
 
 The `/` signifies "the following is a command". With the `/`, the bot tries to get the command desired, and call it with the given arguments. It then sends the result of the command to the user. If no command matching that name is found, it tries to find command names which look similar. Command-names are case insensitive.
 
 Lacking the `/`, the bot tries to match the message against a series of regular-expressions, specified in `bot.listeners`. If a match is found, it executes the pairing callback, and like a command, relays the result to the user.
+
+You can also provide it with `>`, which forwards it to javascript code evaluation:
+
+    !!> 2 + 2;
+    results in
+    @yourUsername 4
 
 If no match is found, it prints out a semi-helpful error message: Y U NO MAEK SENSE!?
 
@@ -44,6 +50,19 @@ When called with an argument, a `cmdName`, it displays a help message for the sp
     @awesomesauce spec: Find a section in the ES5 spec
     !!/help help
     @awesomesauce No info is available on command help
+
+## eval
+
+    !!/eval javascript-code
+Forwards to javascript code eval, as if instead of being called with the command-prefix `/`, it was called with the eval-prefix `>`.
+
+## listen
+Forwards the message to the listen API (as if called without the /).
+
+    !!/listen give me a lick
+    @Zirak Mmmm! you taste just like raisin
+    //is equivalent to
+    !!give me a lick
 
 ## live
 
@@ -89,6 +108,18 @@ TODO: make this a real documentation
     !!/unban [lists-of-userids-or-usernames]
 
 (Special permission required to use) Remove specified user(s) from the banlist. Same username=>userid mapping rules apply as in `/ban` and `/user`
+
+## info
+
+    !!/info [commandName]
+Provides some info on the current bot instance or the specified command. Spits out as much information as it has.
+
+    !!/info
+    @foobar I awoke on Wed, 12 Dec 2012 20:54:20 GMT (that's about 1 hour ago), and got invoked X times
+
+    assuming foo is a command taught by Dave:
+    !!/info foo
+    @foobar Command foo, created by Dave, invoked Y times
 
 ## regex
 
@@ -383,14 +414,6 @@ Searches the [informal ES5 spec](http://es5.github.com/) section titles for `som
 
     !!/spec monkey
     @awesomesauce monkey could not be found in spec
-
-## listen
-Forwards the message to the listen API (as if called without the /).
-
-    !!/listen give me a lick
-    @Zirak Mmmm! you taste just like raisin
-    //is equivalent to
-    !!give me a lick
 
 Created as a way to use `/tell` with listeners.
 
