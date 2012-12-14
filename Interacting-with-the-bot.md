@@ -9,7 +9,7 @@ For example:
 
 Will print something like this:
 
-    @yourUsername Available commands: help, listen, live, die, forget, ban, unban, regex, jquery, choose, user, listcommands, define, norris, urban, parse, tell, mdn, get, google, spec, ring, hang, convert, learn, todo, stat, nudge, roll, beautify
+    @yourUsername help, listen, eval, live, die, refresh, forget, ban, unban, info, jquery, choose, user, listcommands, purgecommands, define, norris, urban, parse, tell, mdn, beautify, convert, get, github-status, google, hang, learn, nudge, spec, stat, todo, undo
 
 The `!!` is how you get the bot's attention. It looks at your message, line by line, and if a line starts with the invocation pattern, the bot reacts to that line. Do note that `!!` is simply the default, but it can be changed - for instance, in the online demo, you don't need to provide a prefix at all.
 
@@ -100,7 +100,9 @@ Have the bot forget `cmdName`. You may have to have permission to forget certain
 
     !!/ban [list-of-userids-or-usernames]
 
-(Special permission required to use) Have the bot not respond to any query a specified user sends. Note, that a username will only map to a userid iff that user is in the same room as the bot (error message given if it could not be mapped.)
+(Special permission required to use) Have the bot not respond to any query a specified user sends. Note, that a username will only map to a userid if that user is in the same room as the bot (error message given if it could not be mapped.)
+
+Lacking any arguments, it prints out the list of usrids who are banned.
 TODO: make this a real documentation
 
 ## unban
@@ -123,13 +125,7 @@ Provides some info on the current bot instance or the specified command. Spits o
 
 ## regex
 
-    !!/regex text regex [flags]
-
-Prints the result of matching `regex` (a regular exression) against `text`, CSV style.
-
-    !!/regex "I love explosions" "I love (\w+)"
-    @awesomesauce I love explosions, explosions
-    first part is the whole match ($0), afterwards appear the capturing groups ($1, $2, ...)
+(removed)
 
 ## jquery
 
@@ -355,53 +351,7 @@ A personal todo list.
     !!/todo rm 2 3
 
 ## roll
-
-    !!/roll DnD-roll-notation
-
-Rolls dice based on the DnD dice-roll notation:
-
-    MdN = roll M N-sided dice
-
-You can apply arithmetic operators `+-*/` to rolls as well:
-
-    MdN + X
-    MdN / X
-
-And so on.
-`X` can either be a number, or another roll:
-
-    MdN - YdX
-    MdN * YdX
-
-etc. The `d` operator has the highest precedence of all operators, followed (of course) by `*/` and then `+-`.
-
-    !!/roll 1d6
-    @awesomesauce 5 => 5
-    first comes a CSV list of rolls, then a =>, and then the overall total
-
-    !!/roll 1+1*0
-    @awesomesauce => 1
-    !!/roll 1/2d8-8
-    @awesomesauce 5,8 => -7.923076923076923
-    since d has the highest precedence, 2d8 is rolled and then summed first:
-      1/13-8
-      0.07692307692307693-8
-      -7.923076923076923
-
-**NOTE:** Some limitations
-
-    the d operator is not chainable
-    !!/roll 1d6d8
-    :1337 Could not process input. Error: Unexpected unchainable operator d on column 3
-    of course, these so-called regular people would think column 3 is a 6, but you start counting from 0, right?
-
-    the LHS of d, the roll-count, cannot exceed 100
-    !!/roll 1337d1
-    :1337 Could not process input. Error: Maximum roll count is 100
-
-    division by zero is impossibru
-    !!/roll 1/0
-    :1337 Could not process input. Error: Division by 0
+(removed)
 
 ## spec
 
