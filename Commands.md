@@ -31,8 +31,48 @@ In those privileged commands, there's a small subset that while normally requiri
 The reason being the community should have the power to prevent spam in case something goes wrong with the bot, or a user is abusing it.
 
 # The Commands #
-The commands assume your username is Dave, your user-id is 5318008 and the message you sent has an id of 42.
+This wiki assumes (for demonstration purposes) that your username is Dave, your user-id is 5318008 and the message you sent has an id of 42.
 
+* [help](#help)
+* [listen](#listen)
+* [eval](#eval)
+* [live](#live)
+* [die](#die)
+* [refresh](#refresh)
+* [forget](#forget)
+* [ban](#ban)
+* [unban](#unban)
+* [info](#info)
+* [jquery](#jquery)
+* [choose](#choose)
+* [user](#user)
+* [listcommands](#listcommands)
+* [purgecommands](#purgecommands)
+* [norris](#norris)
+* [urban](#urban)
+* [parse](#parse)
+* [tell](#tell)
+* [mdn](#mdn)
+* [awsm](#awsm)
+* [beautify](#beautify)
+* [convert](#convert)
+* [define](#define)
+* [get](#get)
+* [google](#google)
+* [hang](#hang)
+* [inhistory](#inhistory)
+* [karma](#karma)
+* [learn](#learn)
+* [mustache](#mustache)
+* [nudge](#nudge)
+* [spec](#spec)
+* [stat](#stat)
+* [timer](#timer)
+* [todo](#todo)
+* [undo](#undo)
+* [weather](#weather)
+
+<a name='help' />
 ## help
 
     !!/help [cmdName]
@@ -49,6 +89,7 @@ When called with an argument, a `cmdName`, it displays a help message for the sp
     !!/help unexisto
     @Dave Command unexisto does not exist.
 
+<a name='listen' />
 ## listen
 Forwards the message to the listen API (as if called without the /).
 
@@ -57,6 +98,7 @@ Forwards the message to the listen API (as if called without the /).
     //is equivalent to
     !!give me a lick
 
+<a name='eval' />
 ## eval
 
     !!/eval javascript-code
@@ -67,6 +109,7 @@ Forwards to javascript code eval, as if instead of being called with the command
     !!> []+[]
     :42 ""
 
+<a name='live' />
 ## live
 
     !!/live
@@ -78,18 +121,21 @@ Forwards to javascript code eval, as if instead of being called with the command
     assuming the bot is alive:
     @Dave I'm not dead! Honest!
 
+<a name='die' />
 ## die
 
     !!/die
 
 (Special permission needed to use) Murders the bot. Since it's dead, it can't respond.
 
+<a name='refresh' />
 ## refresh
 
     !!/refresh
 
 (Special permission needed to use) Refreshes (basically reloads) the bot.
 
+<a name='forget' />
 ## forget
 
     !!/forget cmdName
@@ -104,6 +150,7 @@ Have the bot forget `cmdName`. You may have to have permission to forget certain
     !!/forget hang
     @Dave You are not authorized to delete the command hang
 
+<a name='ban' />
 ## ban
 
     !!/ban [list-of-userids-or-usernames]
@@ -121,12 +168,14 @@ Assuming a user called Yarbal (userid=400), and another user with an id of 890 n
     !!/ban unexisto
     @Dave Cannot find user unexisto.
 
+<a name='unban' />
 ## unban
 
     !!/unban [lists-of-userids-or-usernames]
 
 (Special permission required to use) Remove specified user(s) from the banlist. Same username=>userid mapping rules apply as in `/ban` and `/user`
 
+<a name='info' />
 ## info
 
     !!/info [commandName]
@@ -139,6 +188,7 @@ Provides some info on the current bot instance or the specified command. Spits o
     !!/info foo
     @foobar Command foo, created by Dave, invoked Y times
 
+<a name='jquery' />
 ## jquery
 
     !!/jquery arg0 [, arg1[, arg2...]
@@ -147,9 +197,8 @@ Give a series of links to the specified jquery properties, after trying to guess
 
 There is a detailed explanation on the mapping done in the jquery command source code (at the time of writing, it's in `/source/commands.js`, search for `function jquery`).
 
+<a name='choose' />
 ## choose
-
-    ## choose
 
     !!/choose option0 [, option1 [, option2 [,...]]]
 
@@ -161,6 +210,7 @@ Make the bot choose an option for you. Superseded by the Winded Weasel listener 
     eat food
     do work
 
+<a name='user' />
 ## user
 
     !!/user [usrid|username=yourUsrid]
@@ -179,12 +229,15 @@ Links to the user profile. Defaults to your own userid. The bot tries to map a u
     !!/user unexisto
     @Dave Can't find user unexisto in this chatroom.
 
+<a name='listcommands' />
 ## listcommands
 Lists the commands. Whoop friggin doop.
 
+<a name='purgecommands' />
 ## purgecommands
 (Special privilege required to use) Removes all user-learned commands.
 
+<a name='norris' />
 ## norris
 
     !!/norris
@@ -195,6 +248,7 @@ Tells you a Chuck Norris joke. Uses the [Internet Chuck Norris Database.](http:/
     !!/norris
     @Dave No one has ever pair-programmed with Chuck Norris and lived to tell about it.
 
+<a name='urban' />
 ## urban
 
     !!/urban something
@@ -204,6 +258,7 @@ Fetches the [urban dictionary](http://urbandictionary.com) definition of `someth
     !!/urban toast
     @awesomesauce [toast](toast.urbanup.com/256104): Destroyed, terminated, ceased functioning, ended abruptedly by external forces
 
+<a name='parse' />
 ## parse
 Parses the argument according to the bot's mini-macro abilities. Each function (variables are functions taking no arguments) looks like: `$name(argument0, argument1, ...)`; all arguments are optional, but if you pass in invalid stuff, don't expect it to go the extra mile.
 
@@ -235,6 +290,7 @@ Objects used by SO when passing messages around.
 ### Extra macros
 The command internally accepts more macros (for instance, in `/learn`.) Can't document those in here.
 
+<a name='tell' />
 ## tell
 
     !!/tell usrName|msgid cmdName [commandArg0, [commandArg1, [...]]]
@@ -248,18 +304,21 @@ Executes the command `cmdName`, and have the output be a reply to either a user 
 
 **NOTE:** For bot-safety reasons, there are several commands which cannot be executed via `tell`. At the time of writing, they are `tell` and `forget`.
 
+<a name='mdn' />
 ## mdn
 Fetches an [mdn](https://developer.mozilla.org/en-US/) link.
 
     !!/mdn search
     @Zirak [search - JavaScript | MDN](https://developer.mozilla.org/en-US/docs/JavaScript/Reference/Global_Objects/String/search)
 
+<a name='awsm' />
 ## awsm
 tks a sntnc and trns i awsm
 
     !!/awsm Mary had a little lamb
     @Dave Mry hd a lttl lmb
 
+<a name='beautify' />
 ## beautify
 
     !!/beautify msgid [language=js]
@@ -270,6 +329,7 @@ Grabs the user's last message and work with that.
 
 This command works with the DOM, so the bot owner's main window is the only one accessible. Furthermore, it doesn't work on arbitrary messages, but on messages available in the DOM. Will most likely be unavailable when the bot moves to the server.
 
+<a name='convert' />
 ## convert
 
     !!/convert <num><unit> [to|in <unit>]
@@ -290,6 +350,7 @@ Money conversions are a bit trickier. This command tries to be lenient, acceptin
     !!/convert 100USD to ₨
     @Dave 5413.0128INR
 
+<a name='define' />
 ## define
 
     !!/define something
@@ -299,6 +360,7 @@ Gives you the definition of `something`. Uses the [Wiktionary API.](http://en.wi
     !!/define justice
     @Dave [justice](http://en.wiktionary.org/wiki?curid=56878) The state or characteristic of being just or fair.
 
+<a name='get' />
 ## get
 
     !!/get getterName [range [userid]]
@@ -328,11 +390,13 @@ Both dates are supposed to be valid strings, which can be parsed by `Date.parse`
 #### userid
 The userid of the user from which you wish to get. Defaults to your own.
 
+<a name='google' />
 ## google
 
     !!/google query
 Returns the first 3 results of googling `query`. Note that the query is passed verbatim, so you can go wild on query modifiers (like `site:`, `inurl:`, quoting, etc.)
 
+<a name='hang' />
 ## hang
 
     !!/hang [guess]
@@ -340,6 +404,7 @@ Returns the first 3 results of googling `query`. Note that the query is passed v
 Starts a Hangman game. If there is no game running, calling this command in any form will start a new game. If a game is running, then it accepts a single argument as your guess. Error messages included.
 You have 6 guesses before you lose.
 
+<a name='inhistory' />
 ## inhistory
 
     !!/inhistory [MM-DD]
@@ -355,6 +420,7 @@ Taking the date I wrote this in, 2013/04/13:
     !!/inhistory 04-13
     @Dave 1348 – The founding of the Order of the Garter by King Edward III is announced on St George's Day.
 
+<a name='learn' />
 ## learn
 
     !!/learn commandName outputPattern [inputRegex [description]
@@ -375,11 +441,14 @@ Defaults to `.*`
 ### description
 Optional. Additional info displayed when the command is `/help`ed.
 
+<a name='mustache' />
 ## mustache
 
     !!/mustache [link|usrid|user name]
 
 Uses http://mustachify.me/
+
+<a name='nudge' />
 ## nudge
 
     !!/nudge interval message
@@ -389,6 +458,7 @@ Alternative listener syntax:
 
     !!nudge|remind|poke me? in? interval message
 
+<a name='spec' />
 ## spec
 
     !!/spec something
@@ -401,6 +471,7 @@ Searches the [informal ES5 spec](http://es5.github.com/) section titles for `som
     !!/spec monkey
     @awesomesauce monkey could not be found in spec
 
+<a name='stat' />
 ## stat
 
     !!/stat [usrid=yourOwnUsrid] [extended]
@@ -412,11 +483,13 @@ Searches the [informal ES5 spec](http://es5.github.com/) section titles for `som
 
 Gives useless stats about a user. Omit first argument to get your own, pass a 2nd argument `extended` (must be that word) for extended stats. Doing `/stat extended` will look for a user called `extended`, so if you pass that, include an identifier.
 
+<a name='todo' />
 ## todo
 
     !!/todo get|add|rm item0|[count [, item1 [...]]]
 
 A personal todo list.
+
 
 ### get
 
@@ -450,12 +523,14 @@ A personal todo list.
     Remove the 3rd and 4th:
     !!/todo rm 2 3
 
+<a name='undo' />
 ## undo
 
     !!/undo [msgid]
 
 (Special privilege required) Removes the last bot message, or the message corresponding to `msgid`.
 
+<a name='weather' />
 ## weather
 
     !!/weather (lat, lon)
