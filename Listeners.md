@@ -1,10 +1,10 @@
 Listeners are commands only with "looser" syntax; i.e. they are matched against regular expressions. Listeners are invoked by simply omitting the `/` command prefix:
 
-!!give me a lick
+    !!give me a lick
 
 Where the `!!` is the Invocation Pattern (see [main](Interacting-with-the-bot), subject to change by bot handler. In this wiki, `!!` is assumed). The general form being:
 
-!!text
+    !!text
 
 Easy, right?
 
@@ -12,6 +12,17 @@ Okay, let's move on to listing
 
 # The Listeners #
 This wiki assumes (for demonstration purposes) that your username is Dave, your user-id is 5318008 and the message you sent has an id of 42.
+
+* [help](#help)
+* [laws](#laws)
+* [lick](#lick)
+* [define](#define)
+* [personality](#personality)
+* [cowsay](#cowsay)
+* [firefly](#firefly)
+* [weasel](#weasel)
+  * [choose](#weasel-choose)
+  * [question](#weasel-question)
 
 <a name='help' />
 ## help
