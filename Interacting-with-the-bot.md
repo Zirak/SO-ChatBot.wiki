@@ -25,7 +25,10 @@ You can also provide it with `>`, which forwards it to javascript code evaluatio
 
 If no match is found, it prints out a semi-helpful error message: Y U NO MAEK SENSE!?
 
-## Commands
+### Commands
 The wiki for commands can be found [here](Commands).
+
+### Listeners
+And the wiki for listeners can be found [here](Listeners).
 
 I'm not very good at writing documentation.
