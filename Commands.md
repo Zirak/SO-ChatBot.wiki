@@ -6,19 +6,6 @@ Where the `!!` is the Invocation Pattern (see [main](Interacting-with-the-bot), 
 
     !!/commandName [arg0 [arg1 [...]]]
 
-(Note on special syntax: I notate optional arguments with `[]`, but they do not actually appear in the invocation. So the above means all these:
-
-    !!/commandName arg0
-    !!/commandName arg0 arg1
-    !!/commandName arg0 arg1 argN
-
-Are all valid. While discussing syntax, default values be given to optional arguments like `name=default`, but again, the `name=` part does not appear. `!!/commandName [foo=bar]` means that lacking the first argument, its value will be `bar`, meaning that the following two are identical:
-
-    !!/commandName
-    !!/commandName bar
-
-These will be present throughout the wiki and in bot help messages. But enough about fish, let's discuss cutlery.)
-
 ### Privileged commands ###
 Some commands require special privilege to use (as in, you must be a room owner or a moderator). Having said that, there are...
 
