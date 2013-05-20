@@ -19,11 +19,15 @@ Lacking the `/`, the bot tries to match the message against a series of regular-
 
 You can also provide it with `>`, which forwards it to javascript code evaluation:
 
-    !!> 2 + 2;
-    results in
-    @yourUsername 4
+    !!> ['hello', 'world'].join(' ')
+    :42 "hello world"
 
-If no match is found, it prints out a semi-helpful error message: Y U NO MAEK SENSE!?
+Or `c>` which evaluates as CoffeeScript:
+
+    !!c> ['hello', 'world'].join ' '
+    :42 "hello world"
+
+If nothing above matches, it prints out a semi-helpful error message: Y U NO MAEK SENSE!?
 
 ### Actual documentation
 
