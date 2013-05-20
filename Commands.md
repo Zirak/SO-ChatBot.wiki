@@ -41,7 +41,6 @@ This wiki assumes (for demonstration purposes) that your username is Dave, your 
 * [tell](#tell)
 * [mdn](#mdn)
 * [awsm](#awsm)
-* [beautify](#beautify)
 * [convert](#convert)
 * [define](#define)
 * [get](#get)
@@ -285,7 +284,7 @@ The command internally accepts more macros (for instance, in `/learn`.) Can't do
 Executes the command `cmdName`, and have the output be a reply to either a user or a specific message.
 
     !!/tell Thor listcommands
-    @Thor @Thor help, listen, eval, live, die, refresh, forget, ban, unban, info, jquery, choose, user, listcommands, purgecommands, norris, urban, parse, tell, mdn, awsm, beautify, convert, define, get, google, hang, inhistory, karma, learn, mustache, nudge, spec, stat, timer, todo, undo, weather (page 0/0)
+    @Thor @Thor help, listen, eval, live, die, refresh, forget, ban, unban, info, jquery, choose, user, listcommands, purgecommands, norris, urban, parse, tell, mdn, awsm, convert, define, get, google, hang, inhistory, karma, learn, mustache, nudge, spec, stat, timer, todo, undo, weather (page 0/0)
     !!/tell 253961 mdn Date.parse
     :253961 https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Date/parse
 
@@ -304,17 +303,6 @@ tks a sntnc and trns i awsm
 
     !!/awsm Mary had a little lamb
     @Dave Mry hd a lttl lmb
-
-<a name='beautify' />
-## beautify
-
-    !!/beautify msgid [language=js]
-Beautifies the message corresponding to `msgid`, according to the language.
-
-    !!/beautify usrname [language=js]
-Grabs the user's last message and work with that.
-
-This command works with the DOM, so the bot owner's main window is the only one accessible. Furthermore, it doesn't work on arbitrary messages, but on messages available in the DOM. Will most likely be unavailable when the bot moves to the server.
 
 <a name='convert' />
 ## convert
