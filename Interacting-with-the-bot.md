@@ -25,10 +25,20 @@ You can also provide it with `>`, which forwards it to javascript code evaluatio
 
 If no match is found, it prints out a semi-helpful error message: Y U NO MAEK SENSE!?
 
-### Commands
-The wiki for commands can be found [here](Commands).
+### Actual documentation
 
-### Listeners
-And the wiki for listeners can be found [here](Listeners).
+(Note on special syntax: I notate optional arguments with `[]`, but they do not actually appear in the invocation. So `!!/commandName [arg0 [arg1 [...]]]` means all these:
 
-I'm not very good at writing documentation.
+    !!/commandName arg0
+    !!/commandName arg0 arg1
+    !!/commandName arg0 arg1 argN
+
+Are all valid. While discussing syntax, default values be given to optional arguments like `name=default`, but again, the `name=` part does not appear. `!!/commandName [foo=bar]` means that lacking the first argument, its value will be `bar`, meaning that the following two are identical:
+
+    !!/commandName
+    !!/commandName bar
+
+These will be present throughout the wiki and in bot help messages. But enough about fish, let's discuss cutlery.)
+
+* **Commands** documentation can be found [here](Commands).
+* **Listeners** documentation can be found [here](Listeners).
