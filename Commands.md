@@ -408,6 +408,24 @@ An alphanumeric, dash - and underscore _ string, self explanatory
 ### outputPattern
 A string passed to `/parse` (see above for doc), with the matched groups (`$0, $1, ...` for the capture-groups in `inputRegex`) as the extra variables.
 
+By default, invoking a taught command will reply to the user who invoked it. However, you can prepend your command with a modifier to change how it'll be outputted:
+
+| Pattern   | Replies to...            |
+|:---------:|:------------------------:|
+| `<user>`  | user (default)           |
+| `<msg>`   | message                  |
+| `<>`      | nothing (just the output |
+
+Lacking anything, it defaults to `<user>`. Examples:
+
+    !!/learn messageReply "<msg> this is a message reply"
+    !!/messageReply
+    :42 this is a message reply
+
+    !!/learn direct "<> this is a direct message"
+    !!/direct
+    this is a direct message
+
 ### inputRegex
 A regular expression, which will be matched against the command arguments.
 
