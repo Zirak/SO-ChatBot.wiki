@@ -14,6 +14,7 @@ In those privileged commands, there's a small subset that while normally requiri
 
 * `ban`
 * `die`
+* `summon` and `unsummon`
 
 The reason being the community should have the power to prevent spam in case something goes wrong with the bot, or a user is abusing it.
 
@@ -34,7 +35,6 @@ This wiki assumes (for demonstration purposes) that your username is Dave, your 
 * [choose](#choose)
 * [user](#user)
 * [listcommands](#listcommands)
-* [purgecommands](#purgecommands)
 * [norris](#norris)
 * [urban](#urban)
 * [parse](#parse)
@@ -47,12 +47,13 @@ This wiki assumes (for demonstration purposes) that your username is Dave, your 
 * [google](#google)
 * [hang](#hang)
 * [inhistory](#inhistory)
-* [karma](#karma)
 * [learn](#learn)
 * [mustache](#mustache)
 * [nudge](#nudge)
 * [spec](#spec)
 * [stat](#stat)
+* [summon](#summon)
+* [unsummon](#unsummon)
 * [timer](#timer)
 * [todo](#todo)
 * [undo](#undo)
@@ -219,10 +220,6 @@ Links to the user profile. Defaults to your own userid. The bot tries to map a u
 ## listcommands
 Lists the commands. Whoop friggin doop.
 
-<a name='purgecommands' />
-## purgecommands
-(Special privilege required to use) Removes all user-learned commands.
-
 <a name='norris' />
 ## norris
 
@@ -284,7 +281,7 @@ The command internally accepts more macros (for instance, in `/learn`.) Can't do
 Executes the command `cmdName`, and have the output be a reply to either a user or a specific message.
 
     !!/tell Thor listcommands
-    @Thor @Thor help, listen, eval, live, die, refresh, forget, ban, unban, info, jquery, choose, user, listcommands, purgecommands, norris, urban, parse, tell, mdn, awsm, convert, define, get, google, hang, inhistory, karma, learn, mustache, nudge, spec, stat, timer, todo, undo, weather (page 0/0)
+    @Thor @Thor help, listen, eval, live, die, refresh, forget, ban, unban, info, jquery, choose, user, listcommands, norris, urban, parse, tell, mdn, awsm, convert, define, get, google, hang, inhistory, learn, mustache, nudge, spec, stat, timer, todo, undo, weather (page 0/0)
     !!/tell 253961 mdn Date.parse
     :253961 https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Date/parse
 
@@ -475,6 +472,19 @@ Searches the [informal ES5 spec](http://es5.github.com/) section titles for `som
     avg. rep/post: 21.526066350710902, 2 gold badges, 10 silver badges and 27 bronze badges.
 
 Gives useless stats about a user. Omit first argument to get your own, pass a 2nd argument `extended` (must be that word) for extended stats. Doing `/stat extended` will look for a user called `extended`, so if you pass that, include an identifier.
+
+<a name='summon' />
+## summon
+
+    !!/summon roomId
+
+(Special privilege required to use, or 2 unprivileged users) Summons the bot to the specified room.
+
+## unsummon
+
+    !!/unsummon roomId
+
+(Special privilege required to use, or 2 unprivileged users) Have the bot leave the specified room. Will not work on the bot's core room (the room the handler invoked it in).
 
 <a name='todo' />
 ## todo
