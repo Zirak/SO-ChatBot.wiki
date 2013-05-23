@@ -480,6 +480,7 @@ Gives useless stats about a user. Omit first argument to get your own, pass a 2n
 
 (Special privilege required to use, or 2 unprivileged users) Summons the bot to the specified room.
 
+<a name='unsummon' />
 ## unsummon
 
     !!/unsummon roomId
