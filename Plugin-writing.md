@@ -28,9 +28,9 @@ Best shown by example:
 * `name` - the command's name. Alphanumeric and dashes.
 * `fun`  - callback function, receiving the `Message` object (will be talked about later)
 * `permissions` (optional) - An object containing usage & deletion info. Should be populated with a `del` and `use` properties, each having any of the following values:
-* * `"ALL"`, (default) everyone can execute the operation (remove or use)
-* * `"NONE"`, nobody can execute the operation
-* * `[id0, id1, ...]` an array of user ids who can use the command.
+    * `"ALL"`, (default) everyone can execute the operation (remove or use)
+    * `"NONE"`, nobody can execute the operation
+    * `[id0, id1, ...]` an array of user ids who can use the command.
 * `description` (optional) - the command's description, fetched when a user looks it up in `help`
 * `async` - whether the command is asynchronous. If it is, its function receives an extra parameter, a callback to be optionally called when it finishes.
 
