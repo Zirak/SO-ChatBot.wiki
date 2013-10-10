@@ -1,9 +1,9 @@
-The bot (from hereforth referred to as Horse Lime) can react to interactions in two ways: Via listeners, or via commands (assuming `!!` is the invocation pattern):
+The bot (from hereforth referred to as Caprica Six) can react to interactions in two ways: Via listeners, or via commands (assuming `!!` is the invocation pattern):
 
     the following is a listener:
-    !!I like soup
-    and this is a command (notice the / prefix):
-    !!/give me soup
+    !!Should I eat bananas or apples?
+    and this is a command (the slash is optional):
+    !!/tell OctavianDamiean echo Stop fucking sheep!
 
 ##Commands##
 Best shown by example:
@@ -18,9 +18,9 @@ Best shown by example:
     });
 
     //...in the chat....
-    !!/echo ham
+    !!echo ham
     @Whoeverthefuckyouare ham
-    !!/help echo
+    !!help echo
     @Whoeverthefuckyouare Echo echo echo echo...
 
 `commandObj` can have the following properties (of course, it can have more, but these are the useful ones):
