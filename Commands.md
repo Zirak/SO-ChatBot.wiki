@@ -255,7 +255,7 @@ Functions defined by the bot.
 * `$digit` A random digit between 0-9
 
 * `$encode(string)` Encodes `string` to be fit for use in URIs
-* `$rand(min=0, max=100)` Generates a random variable between `min` and `max`. If given only one argument, it is assumed to be `max`.
+* `$rand(min=0, max=10)` Generates a random variable between `min` and `max`. If given only one argument, it is assumed to be `max`.
 
 ### Message object content
 Objects used by SO when passing messages around.
