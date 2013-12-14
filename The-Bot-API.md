@@ -165,7 +165,7 @@ Returns whether the message begins with the invocation pattern, and that the mes
 
 There is an edge-case, #139: If the invocation pattern is `!!`, we check if the entire message is made out of exclamation marks.
 
-## Command-related ##
+# Command-related #
 
 ### commands ###
 
@@ -307,7 +307,7 @@ bot.commandDictionary.trie.add( cmdName );
 bot.commandDictionary.trie.del( cmdName );
 ```
 
-## Listener-related ##
+# Listener-related #
 
 As a reminder, [[Listeners]] are regex based commands. When the bot doesn't recognise an invocation to be a command, it tries executing listeners against the message, and calls the first one which matches.
 
@@ -353,7 +353,7 @@ callListeners( msg ) -> true/false
 
 *(Internalish)* Tries calling the listeners on the passed message. Returns whether any were actually called.
 
-## User handling ##
+# User handling #
 
 User handling is...weird. Our source of user-related statistics is the chat itself, which provides some basic information, *only related to the room we're in*. That's not enough. When we move to the server and have a more-than-decent span of life, it should be improved - especially in regards to cross-room handling (currently, only room owners in the home room are considered actual room owners).
 
@@ -410,7 +410,7 @@ bot.isOwner( usrid ) -> true/false
 
 Returns whether the usrid is a room owner/moderator.
 
-## Banlist ##
+# Banlist #
 
 Again a simple mapping of `usrid`, to an object with a boolean `told` property, used for checking whether we should notify a user he's banned. The API is insanely simple:
 
@@ -427,7 +427,7 @@ bot.banlist.contains( 617762 ); //false
 
 After that, `bot.banlist[1337]` looks like `{ told : false }`. In case you're wondering why it's not just a boolean value, it's so you can do `if (bot.banlist[id]) { ... }` and it'll work.
 
-## Memory ##
+# Memory #
 
 An abstraction over persistent memory. You'll mainly want to use `get` and `set`. `save` is called automatically. Yeah...this is a TODO, I got bored.
 
