@@ -5,6 +5,8 @@ The bot (from hereforth referred to as Caprica Six) can react to interactions in
     and this is a command (the slash is optional):
     !!/tell OctavianDamiean echo Stop fucking sheep!
 
+You can see some extended documentation on what's provided [[The Bot API]], [[util.js]] and [[IO]].
+
 ##Commands##
 Best shown by example:
 
