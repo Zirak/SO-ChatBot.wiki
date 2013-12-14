@@ -33,6 +33,13 @@ Object.TruthMap(['foo', 'bar']);
 // { foo : true, bar : true }
 ```
 
+## `Array.from(arrayLike)` ##
+Transforms `arrayLike` into a real array. Useful for NodeLists and `arguments`.
+
+```javascript
+Array.from(document.getElementsByTagName('p')).map(...);
+```
+
 ## `Array..invoke(funName, ...args)` ##
 Goes over each item in the array, invoking each item's function `funName` with `args` as arguments. If no such function exists on an item, it returns the item unchanged.
 
@@ -66,11 +73,13 @@ Take a guess. Returns all indexes of `needle`. Did you guess?
 ## `String..supplant(...values)` ##
 A copy of Crockford's supplant (look for it in http://javascript.crockford.com/remedial.html), with the addition of a second overload which acts as if you supplied an array.
 
+```javascript
 var data = { food : 'chicken finger', status : 'always missing' };
 '{food}s are {status}'.supplant(data);
 // 'chicken fingers are always missing'
 '{0} and {1} sitting in a tree, K-I-L-L-I-N-G'.supplant('Tommy', 'Grim Reaper');
 // 'Tommy and Grim Reaper sitting in a tree, K-I-L-L-I-N-G'
+```
 
 ## `String..startsWith(needle)` ##
 Returns whether the subjects...wait for it..starts with `needle`.
