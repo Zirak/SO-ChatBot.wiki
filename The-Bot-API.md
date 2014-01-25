@@ -26,7 +26,7 @@ Why are these called *tables* of contents? It's a list, damnit!
   * [invokeAction](#invokeaction)
   * [prepareMessage](#preparemessage)
   * [validateMessage](#validatemessage)
-* [Command-related](#commandrelated)
+* [Command-related](#command-related)
   * [commands](#commands)
   * [Command](#command)
   * [addCommand](#addcommand)
@@ -34,7 +34,7 @@ Why are these called *tables* of contents? It's a list, damnit!
   * [getCommand](#getcommand)
   * [execCommand](#execcommand)
   * [commandDictionary](#commanddictionary)
-* [Listener-related](#listenerrelated)
+* [Listener-related](#listener-related)
   * [listeners](#listeners)
   * [listen](#listen)
   * [callListeners](#calllisteners)
@@ -214,6 +214,8 @@ The object containing all of the bot's commands, laid out exactly as you suspect
     description : 'Search Google. `/google query`',
     //the actual command logic. DO NOT CALL THIS DIRECTLY. see exec below.
     fun : function google ( args, cb ) { ... },
+    //what `this` will be set to inside `fun`.
+    thisArg : { ... },
     //command creator's name. for builtin commands, that's God, for user-taught
     // commands, it's the user's name.
     creator : 'God',
@@ -223,6 +225,8 @@ The object containing all of the bot's commands, laid out exactly as you suspect
         del : 'NONE', //default NONE
         use : 'ALL'   //default ALL
     },
+    //whether this command CANNOT be used in /tell.
+    unTellable : false,
 
     //async tells you whether the command accepts a callback.
     async : true,
@@ -288,12 +292,14 @@ At its fullest (without replacing `bot.Command`):
 bot.addCommand({
     name : 'foo',
     fun : function () { return 'foo!' },
+    thisArg : { moose : 4 },
     permissions : {
         del : 'ALL',
         use : 'ALL'
     },
     description : 'Just tells you foo.',
-    async : false
+    async : false,
+    unTellable : false
 });
 ```
 
