@@ -24,380 +24,240 @@ This wiki assumes (for demonstration purposes) that your username is Dave, your 
 * [help](#help)
 * [listen](#listen)
 * [eval](#eval)
-* [live](#live)
-* [die](#die)
+* [coffee](#coffee)
 * [refresh](#refresh)
 * [forget](#forget)
+* [info](#info)
+* [listcommands](#listcommands)
+* [tell](#tell)
+* [afk](#afk)
 * [ban](#ban)
 * [unban](#unban)
-* [info](#info)
-* [jquery](#jquery)
-* [choose](#choose)
-* [user](#user)
-* [listcommands](#listcommands)
-* [norris](#norris)
-* [urban](#urban)
-* [parse](#parse)
-* [tell](#tell)
-* [mdn](#mdn)
-* [awsm](#awsm)
 * [convert](#convert)
 * [define](#define)
-* [get](#get)
+* [doge](#doge)
 * [google](#google)
 * [hang](#hang)
-* [inhistory](#inhistory)
+* [jquery](#jquery)
 * [learn](#learn)
+* [live](#live)
+* [die](#die)
+* [mdn](#mdn)
+* [meme](#meme)
 * [mustache](#mustache)
+* [moustache](#moustache)
 * [nudge](#nudge)
 * [spec](#spec)
 * [stat](#stat)
+* [stats](#stats)
 * [summon](#summon)
 * [unsummon](#unsummon)
-* [timer](#timer)
-* [todo](#todo)
 * [undo](#undo)
+* [unonebox](#unonebox)
+* [urban](#urban)
+* [user](#user)
 * [weather](#weather)
+* [welcome](#welcome)
+* [wiki](#wiki)
+* [xkcd](#xkcd)
+* [youtube](#youtube)
+* [zalgo](#zalgo)
 
-<a name='help' />
+<a name="help"></a>
 ## help
 
-    !!/help [cmdName]
+    !!help [cmdName]
 
-When called with no arguments, it returns with a link to the main wiki page.
-When called with an argument, a `cmdName`, it displays a help message for the specific commands (or a default message if no help message exists for that command.)
+Fetches documentation for given command, or general help article.
 
-    !!/help
+When called with no arguments, returns a link to the main wiki page. When called with an argument `cmdName`, it displays a help message for the specific commands.
+
+    !!help
     @Dave https://github.com/Zirak/SO-ChatBot/wiki/Interacting-with-the-bot
-    !!/help spec
+    !!help spec
     @Dave spec: Find a section in the ES5 spec
-    !!/help get
-    @Dave get: No info is available
-    !!/help unexisto
+    !!help unexisto
     @Dave Command unexisto does not exist.
-
-<a name='listen' />
+   
+<a name="listen"></a>
 ## listen
-Forwards the message to the listen API (as if called without the /).
 
-    !!/listen give me a lick
-    @Zirak Mmmm! you taste just like raisin
-    //is equivalent to
+    !!listen stuff
+
+Forwards the message to my ears. Explicitly try and invoke a listener. Useful for [`/tell`](#tell).
+
     !!give me a lick
+    @Dave Mmmm! you taste just like raisin
+    !!tell Bob listen give me a lick
+    @Bob Mmmm! you taste just like raisin
 
-<a name='eval' />
+<a name="eval"></a>
 ## eval
 
-    !!/eval javascript-code
-Forwards to javascript code eval, as if instead of being called with the command-prefix `/`, it was called with the eval-prefix `>`.
+    !!eval code
 
-    !!/eval 4+6
+Forwards message to javascript code-eval, equivalent to the `>` prefix.
+
+    !!eval 4+6
     :42 10
-    !!> []+[]
-    :42 ""
+    !!> 4+6
+    :42 10
 
-<a name='live' />
-## live
+<a name="coffee"></a>
+## coffee
 
-    !!/live
+	!!coffee code
 
-(Special permission needed to use) Resurrects the bot if it's dead.
+Forwards message to coffeescript code-eval, equivalent to the `c>` prefix.
 
-    assuming the bot is dead:
-    @Dave And on this day, you shall paint eggs for a giant bunny.
-    assuming the bot is alive:
-    @Dave I'm not dead! Honest!
+    !!coffee not yes
+    :42 false
+    !!c> not yes
+    :42 false
 
-<a name='die' />
-## die
-
-    !!/die
-
-(Special permission needed to use) Murders the bot. Since it's dead, it can't respond.
-
-<a name='refresh' />
+<a name="refresh"></a>
 ## refresh
 
-    !!/refresh
+    !!refresh
 
-(Special permission needed to use) Refreshes (basically reloads) the bot.
+(Owner only) Reloads the browser window I live in.
 
-<a name='forget' />
+<a name="forget"></a>
 ## forget
 
-    !!/forget cmdName
+    !!forget cmdName
 
-Have the bot forget `cmdName`. You may have to have permission to forget certain commands. Once a command is forgotten, it cannot be un-forgotten (unless, of course, it is `/learn`ed.)
+Forgets a given command. You may have to have permission to forget certain commands (only commands you taught via `/learn`; owners can delete any `/learn`ed command).     
 
-    assuming you have permission:
-    !!/forget hang
-    @Dave Command hang forgotten.
-    
-    if you do not have permission:
-    !!/forget hang
-    @Dave You are not authorized to delete the command hang
-
-<a name='ban' />
-## ban
-
-    !!/ban [list-of-userids-or-usernames]
-
-(Special permission required to use) Have the bot not respond to any query a specified user sends. Note, that a username will only map to a userid if that user is in the same room as the bot (error message given if it could not be mapped.) Lacking arguments, prints the banlist.
-
-Assuming a user called Yarbal (userid=400), and another user with an id of 890 not present in the room:
-
-    !!/ban 890
-    @Dave User 890 added to mindjail.
-    !!/ban Yarbal
-    @Dave User Yarbal added to mindjail.
-    !!/ban
-    @Dave 890 (?), 400 (Yarbal)
-    !!/ban unexisto
-    @Dave Cannot find user unexisto.
-
-<a name='unban' />
-## unban
-
-    !!/unban [lists-of-userids-or-usernames]
-
-(Special permission required to use) Remove specified user(s) from the banlist. Same username=>userid mapping rules apply as in `/ban` and `/user`
-
-<a name='info' />
+<a name="info"></a>
 ## info
 
-    !!/info [commandName]
-Provides some info on the current bot instance or the specified command. Spits out as much information as it has.
+    !!info [cmdName]
 
-    !!/info
-    @foobar I awoke on Wed, 12 Dec 2012 20:54:20 GMT (that's about 1 hour ago), and got invoked 2 times
+Grabs some stats on my current instance or a command.
 
-    assuming foo is a command taught by Dave:
-    !!/info foo
-    @foobar Command foo, created by Dave, invoked Y times
+When called without an argument, returns stats on the current bot instance (uptime and so forth). With an argument, returns meta-data on a command (when it was learned, by whom, etc).
 
-<a name='jquery' />
-## jquery
-
-    !!/jquery arg0 [, arg1[, arg2...]
-
-Give a series of links to the specified jquery properties, after trying to guess what you *really* meant by each one. If it can't guess what you meant, it sends a link to the jquery search page.
-
-There is a detailed explanation on the mapping done in the jquery command source code (at the time of writing, it's in `/source/commands.js`, search for `function jquery`).
-
-<a name='choose' />
-## choose
-
-    !!/choose option0 [, option1 [, option2 [,...]]]
-
-Make the bot choose an option for you. Superseded by the Winded Weasel listener (see listeners wiki).
-
-    !!/choose "go to sleep" "eat food" "do work"
-    will result in one of the following, semi-randomly:
-    go to sleep
-    eat food
-    do work
-
-<a name='user' />
-## user
-
-    !!/user [usrid|username=yourUsrid]
-
-Links to the user profile. Defaults to your own userid. The bot tries to map a username to a userid by inspecting the main chatroom it's in. It prints an error message if no pairing is found.
-
-    !!/user
-    :42 http://stackoverflow.com/users/5318008
-
-    !!/user 1337
-    :42 http://stackoverflow.com/users/1337
-    assuming he is in the room
-    !!/user Dave
-    :42 http://stackoverflow.com/users/5318008
-
-    !!/user unexisto
-    @Dave Can't find user unexisto in this chatroom.
-
-<a name='listcommands' />
+<a name="listcommands"></a>
 ## listcommands
-Lists the commands. Whoop friggin doop.
 
-<a name='norris' />
-## norris
+	!!listcommands
 
-    !!/norris
+Lists commands.  Whoop de doo.
 
-Tells you a Chuck Norris joke. Uses the [Internet Chuck Norris Database.](http://www.icndb.com/api/)
-
-    one answer might be:
-    !!/norris
-    @Dave No one has ever pair-programmed with Chuck Norris and lived to tell about it.
-
-<a name='urban' />
-## urban
-
-    !!/urban something
-
-Fetches the [urban dictionary](http://urbandictionary.com) definition of `something`.
-
-    !!/urban toast
-    @awesomesauce [toast](toast.urbanup.com/256104): Destroyed, terminated, ceased functioning, ended abruptedly by external forces
-
-<a name='parse' />
-## parse
-Parses the argument according to the bot's mini-macro abilities. Each function (variables are functions taking no arguments) looks like: `$name(argument0, argument1, ...)`; all arguments are optional, but if you pass in invalid stuff, don't expect it to go the extra mile.
-
-TODO: Do a better job. Show examples or shit.
-
-### Macros
-Functions defined by the bot.
-
-* `$who` The name of the user who sent the message
-* `$someone` The name of a random, recently active user
-* `$digit` A random digit between 0-9
-
-* `$encode(string)` Encodes `string` to be fit for use in URIs
-* `$rand(min=0, max=10)` Generates a random variable between `min` and `max`. If given only one argument, it is assumed to be `max`.
-
-### Message object content
-Objects used by SO when passing messages around.
-
-* `content` Message content
-* `event_type` Speaks for itself - will be 1 (new message) or 2 (edited message)
-* `id` ?
-* `message_id` Number identifying a single message
-* `room_id` Room id
-* `room_name` Room name
-* `time_stamp` Do I have to explain these?
-* `user_id` I mean, they're so obvious,
-* `user_name` aren't they?
-
-### Extra macros
-The command internally accepts more macros (for instance, in `/learn`.) Can't document those in here.
-
-<a name='tell' />
+<a name="tell"></a>
 ## tell
 
-    !!/tell usrName|msgid cmdName [commandArg0, [commandArg1, [...]]]
+	!!tell msg_id|usr_name cmdName [cmdArgs]
 
-Executes the command `cmdName`, and have the output be a reply to either a user or a specific message.
+Redirect command result to user/message.
 
-    !!/tell Thor listcommands
-    @Thor @Thor help, listen, eval, live, die, refresh, forget, ban, unban, info, jquery, choose, user, listcommands, norris, urban, parse, tell, mdn, awsm, convert, define, get, google, hang, inhistory, learn, mustache, nudge, spec, stat, timer, todo, undo, weather (page 0/0)
-    !!/tell 253961 mdn Date.parse
-    :253961 https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Date/parse
+    !!tell Bob listcommands
+    @Bob [...listcommands stuff....]
+    !!tell 253961 listcommands
+    :253961 [...listcommands stuff...]
 
-**NOTE:** For bot-safety reasons, there are several commands which cannot be executed via `tell`. At the time of writing, they are `tell` and `forget`.
+<a name="afk"></a>
+## afk
 
-<a name='mdn' />
-## mdn
-Fetches an [mdn](https://developer.mozilla.org/en-US/) link.
+	/afk message
 
-    !!/mdn search
-    @Zirak [search - JavaScript | MDN](https://developer.mozilla.org/en-US/docs/JavaScript/Reference/Global_Objects/String/search)
+Set an afk message. After a few minutes of away time, if a user pings you, the bot will reply with the message.
 
-<a name='awsm' />
-## awsm
-tks a sntnc and trns i awsm
+    Dave: !!afk hurricane
+    [...some time passes...]
+    Alice: @Dave Did you survive?
+    Bot: @Alice Dave is afk: hurricane.
 
-    !!/awsm Mary had a little lamb
-    @Dave Mry hd a lttl lmb
+<a name="ban"></a>
+## ban
 
-<a name='convert' />
+	!!ban [usr_id|usr_name]
+
+(Communal command) Bans a user from using me. Lacking arguments, prints the ban list.
+
+Assuming a user called Yarbal (uid=400), and another user with an id of 890 not present in the room:
+
+    !!ban 890
+    @Dave User 890 added to mindjail.
+    !!ban Yarbal
+    @Dave User Yarbal added to mindjail.
+    !!ban
+    @Dave 890 (?), 400 (Yarbal)
+    !!ban unexisto
+    @Dave Cannot find user unexisto.
+
+<a name="unban"></a>
+## unban
+
+	!!unban usr_id|usr_name
+
+(Owner only) Frees a user from my mindjail.
+
+<a name="convert"></a>
 ## convert
 
-    !!/convert <num><unit> [to|in <unit>]
-Converts a unit of measurement to its counterparts (e.g. degrees to radians.) Units are case-sensitive (e.g. `F` is Farrenheit, `f` is feet, and `c` does not map to `C` (Celsius)). Can also convert most currencies using a [rate-exchange API](http://rate-exchange.appspot.com/).
+	!!convert <num><unit> [to|in <unit>]
+	
+Converts a unit of measurement to its counterparts (e.g. degrees to radians.) Units are case-sensitive (e.g. F is Farrenheit, f is feet, and c does not map to C (Celsius)). Can also convert most currencies using a rate-exchange API.
 
-    !!/convert list
+	!!convert list
+	
 Displays a list of known units. Just the units. No explanations. If you don't know what the units mean, you probably don't need them, or you can experiment and see.
 
-    !!/convert 100C
-    @Dave 212F, 373.15K
-    !!/convert 1240g to st
-    @Dave 0.1952st
+	!!convert 100C
+	@Dave 212F, 373.15K
+	!!convert 1240g to st
+	@Dave 0.1952st
+	
+Money conversions are a bit trickier. This command tries to be lenient, accepting most currency ISO codes in both lowercase and uppercase and mapping some currency symbols (like € to EUR and ₹ to INR), but it'll break if you try to be a smartass (like /convert 10 bucks). Also note that there must be a target currency: One cannot simply convert one currency into all the rest.
 
-Money conversions are a bit trickier. This command tries to be lenient, accepting most currency ISO codes in both lowercase and uppercase and mapping some currency symbols (like € to EUR and ₹ to INR), but it'll break if you try to be a smartass (like `/convert 10 bucks`). Also note that there must be a target currency: One cannot simply convert one currency into all the rest.
-
-    !!/convert 100USD to EUR
+    !!convert 100USD to EUR
     @Dave 76.5579EUR
-    !!/convert 100USD to ₨
+    !!convert 100USD to ₨
     @Dave 5413.0128INR
 
-<a name='define' />
+<a name="define"></a>
 ## define
 
-    !!/define something
+	!!define something
 
-Gives you the definition of `something`. Uses the [Wiktionary API.](http://en.wiktionary.org/w/api.php)
+Fetches definition for a given word.
 
-    !!/define justice
-    @Dave [justice](http://en.wiktionary.org/wiki?curid=56878) The state or characteristic of being just or fair.
+<a name="doge"></a>
+## doge
 
-<a name='get' />
-## get
+	!!doge one,two,three[,nth]
 
-    !!/get getterName [range [userid]]
+so shibe, much doge, wow.
 
-    or, to be more descriptive:
-    !!/get answer|question [first|last [userid]]
-
-    The following provide the same result, assuming your userid is 1337:
-    !!/get answer
-    !!/get answer last 1337
-    !!/get answer 1337
-    Which is a link to the latest answer by user 1337, at the time of writing:
-    :msgid http://stackoverflow.com/questions/9360564/is-there-a-good-cpan-module-to-implement-state-machines-when-parsing-text/9364073#9364073
-
-#### getterName
-Name of what you wish to get. Valid values are `answer` and `question`.
-
-#### range
-The "range" specifier of what you wish to get. Valid values: `first`, `last` and `between`.
-
-If `between` is specified, then the next two arguments should be the beginning date, and the end date, as such:
-
-    !!/get getterName between "beginning date" "end date" [userid]
-
-Both dates are supposed to be valid strings, which can be parsed by `Date.parse`
-
-#### userid
-The userid of the user from which you wish to get. Defaults to your own.
-
-<a name='google' />
+<a name="google"></a>
 ## google
 
-    !!/google query
-Returns the first 3 results of googling `query`. Note that the query is passed verbatim, so you can go wild on query modifiers (like `site:`, `inurl:`, quoting, etc.)
+	!!google stuff
 
-<a name='hang' />
+Returns the first 3 results of googling query. Note that the query is passed verbatim, so you can go wild on query modifiers (like site:, inurl:, quoting, etc.)
+
+<a name="hang"></a>
 ## hang
 
-    !!/hang [guess]
+	!!hang [guess]
 
-Starts a Hangman game. If there is no game running, calling this command in any form will start a new game. If a game is running, then it accepts a single argument as your guess. Error messages included.
-You have 6 guesses before you lose.
+Starts a Hangman game if none is running, or send a guess to the one currently running.
 
-<a name='inhistory' />
-## inhistory
+<a name="jquery"></a>
+## jquery
 
-    !!/inhistory [MM-DD]
+	!!jquery stuff [moreStuff]
 
-Prints a historical event which occurred in a past year for the given month+day, or (if none given) today. Note that it's full-on `MM-DD`, no 0s will be inserted for you. Uses the [Wikipedia API](http://www.mediawiki.org/wiki/API:Main_page).
+Fetches jquery documentation link to `stuff`.
 
-Taking the date I wrote this in, 2013/04/13:
-
-    !!/inhistory
-    @Dave 1993 – Sri Lankan politician Lalith Athulathmudali is assassinated while addressing a gathering, approximately 4 weeks ahead of the Provincial Council elections for the Western Province.
-
-    is the same as:
-    !!/inhistory 04-13
-    @Dave 1348 – The founding of the Order of the Garter by King Edward III is announced on St George's Day.
-
-<a name='learn' />
+<a name="learn"></a>
 ## learn
 
-    !!/learn commandName outputPattern [inputRegex [description]
-    !!/learn greet "Hello, $0!" \w+
-    !!/learn greet 'Hello, $0!' \w+ 'summons the lord'
+    !!learn commandName outputPattern [inputRegex [description]
+    !!learn greet "Hello, $0!" \w+
+    !!learn greet 'Hello, $0!' \w+ 'summons the lord'
 
 #### commandName
 An alphanumeric, dash - and underscore _ string, self explanatory
@@ -431,118 +291,180 @@ Defaults to `.*`
 ### description
 Optional. Additional info displayed when the command is `/help`ed.
 
-<a name='mustache' />
+<a name="live"></a>
+## live
+
+	!!live
+
+(Owner only) Resurrects me (:D) if I'm down (D:)
+
+<a name="die"></a>
+## die
+
+	!!die
+
+(Communal command) Kills me :(
+
+<a name="mdn"></a>
+## mdn
+
+	!!mdn something
+
+Fetches the mdn article on `something`.
+
+<a name="meme"></a>
+## meme
+
+	!!meme memeName
+
+Return a meme link.
+
+	!!meme [list]
+
+List known memes.
+
+    !!meme fuu
+    :42 http://cdn.alltheragefaces.com/img/faces/png/rage-classic.png
+    !!meme list
+    @Dave deskflip, fuu, iseewhatyoudidthere, no, notbad, ohyou, okay, troll, trollface, youdontsay
+
+<a name="mustache"></a>
+<a name="moustache"></a>
 ## mustache
 
-    !!/mustache [link|usrid|user name]
+	!!mustache [link|usrid|username] [mustache=rand(0,5)]
+	!!moustache [link|usrid|username] [mustache=rand(0,5)]
 
-Uses http://mustachify.me/
+Mustachifies a user via http://mustachify.me/.
 
-<a name='nudge' />
+<a name="nudge"></a>
 ## nudge
 
-    !!/nudge interval message
-(apologies in advance if I write `nudge` as `nude`) Registers the bot to send you `message` after `interval` minutes. This is a very amnesic feature, as it forgets all nudges registered when the refreshes. Yes, I know, it sucks, needs to be fixed or some shit.
+	!!nudge intervalInMinutes [message]
 
-Alternative listener syntax:
+Tell the bot to send you `message` after `intervanInMinutes` minutes. Replies with a nudge id, so that it may be removed with:
 
-    !!nudge|remind|poke me? in? interval message
+	!!nudge remove id
 
-<a name='spec' />
+Also available as a listener:
+
+	nudge|remind|poke me? in? intervalInMinutes message
+
+<a name="spec"></a>
 ## spec
 
-    !!/spec something
+	!!spec something
 
-Searches the [informal ES5 spec](http://es5.github.com/) section titles for `something`.
+Searches the [informal ES5 spec](http://es5.github.com/) for `something`.
 
-    !!/spec null
-    @awesomesauce [4.3.11 null value](http://es5.github.com/#x4.3.11), [4.3.12 Null type](http://es5.github.com/#x4.3.12), [7.8.1 Null Literals](http://es5.github.com/#x7.8.1), [8.2 The Null Type](http://es5.github.com/#x8.2)
-
-    !!/spec monkey
-    @awesomesauce monkey could not be found in spec
-
-<a name='stat' />
+<a name="stat"></a>
+<a name="stats"></a>
 ## stat
 
-    !!/stat [usrid=yourOwnUsrid] [extended]
-    !!/stat
-    [Amaan Cheval](http://stackoverflow.com/users/401137/amaan-cheval) has 4542 reputation, earned 0 rep today, asked 8 questions, gave 203 answers, for a q:a ratio of 8:203.
-    !!/stat 401137 extended
-    [Amaan Cheval](http://stackoverflow.com/users/401137/amaan-cheval) has 4542 reputation, earned 0 rep today, asked 8 questions, gave 203 answers, for a q:a ratio of 8:203.
-    avg. rep/post: 21.526066350710902, 2 gold badges, 10 silver badges and 27 bronze badges.
+	!!stat usrid|usrname
+	!!stats usrid|usrname
 
-Gives useless stats about a user. Omit first argument to get your own, pass a 2nd argument `extended` (must be that word) for extended stats. Doing `/stat extended` will look for a user called `extended`, so if you pass that, include an identifier.
+Gives useless stats, like rep and badges, about a user. Omit first argument to get your own.
 
-<a name='summon' />
+<a name="summon"></a>
 ## summon
 
-    !!/summon roomId
+	!!summon roomid
 
-(Special privilege required to use, or 2 unprivileged users) Summons the bot to the specified room.
+(Community command) Say boopidi bee and in the room I shall be.
 
-<a name='unsummon' />
+<a name="unsummon"></a>
 ## unsummon
 
-    !!/unsummon roomId
+	!!unsummon [roomid=your_roomid]
 
-(Special privilege required to use, or 2 unprivileged users) Have the bot leave the specified room. Will not work on the bot's core room (the room the handler invoked it in).
+(Community command) Chant zippidi lepat and from the room I shall depart.
 
-<a name='todo' />
-## todo
-
-    !!/todo get|add|rm item0|[count [, item1 [...]]]
-
-A personal todo list.
-
-
-### get
-
-    !!/todo get [count]
-
-	Grab the first two items:
-	!!/todo get 2
-	Grab all the items:
-	!!/todo get
-
-### add
-
-	!!/todo add item0 [, item1 [,...]]
-
-	Add an item to your todo list:
-	!!/todo add eat
-	Make sure to wrap values with spaces in quotes:
-	!!/todo add "eat apple"
-
-	Insert several items at once:
-	!!/todo add "eat apple" "go to bathroom" floss
-
-### rm
-
-    !!/todo rm index0 [, index1 [,...]]
-    (index is 0-based)
-
-    Remove the 1st item:
-    !!/todo rm 0
-
-    Remove the 3rd and 4th:
-    !!/todo rm 2 3
-
-<a name='undo' />
+<a name="undo"></a>
 ## undo
 
-    !!/undo [msgid]
+	!!undo
+	
+Undo (delete) last message.
 
-(Special privilege required) Removes the last bot message, or the message corresponding to `msgid`.
+	!!undo [msgid0, msgid1, ...]
+	
+Deletes specified message ids.
 
-<a name='weather' />
+	!!undo xN
+	!!undo ~N
+
+for last `xN` messages or the `~Nth` to last message.
+
+<a name="unonebox"></a>
+## unonebox
+
+	!!unonebox [on|off]x
+
+Get/toggle the unonebox listener. The bot automatically edits a message which results in a onebox (wikipedia, youtube, images, etc) to supress the onebox.
+
+<a name="urban"></a>
+## urban
+
+	!!urban something [n=0]
+
+Fetches the `n`th UrbanDictionary definition of `something`.
+
+<a name="user"></a>
+## user
+
+	!!user [userid|username]
+
+Posts your user link or specified user's'.
+
+<a name="weather"></a>
 ## weather
 
-    !!/weather (lat, lon)
-    !!/weather city
+	!!weather (lan, lon)
+	!!weather city
 
-Gets current weather. In the first form (the parentheses are important!) by latitude and longitude, in the second form, searches for such a city. Uses the wonderful [OpenWeatherMap](http://openweathermap.org/) API.
+Gets current weather. In the first form (the parentheses are important!) by latitude and longitude, in the second form, searches for such a city. Uses the wonderful [OpenWeatherMap](https://openweathermap.org/) API.
 
-    !!/weather (50.95751, 131.81250)
+    !!weather (50.95751, 131.81250)
     @Dave [Novobureyskiy](http://openweathermap.org/city/2018964): 3.75C (276.9K), light rain
-    !!/weather London, UK
+    !!weather London, UK
     @Dave [London](http://openweathermap.org/city/2643743): 13.58C (286.73K), few clouds
+
+<a name="welcome"></a>
+## welcome
+
+	!!welcome user
+
+Welcomes a user.
+
+<a name="wiki"></a>
+## wiki
+
+	!!wiki something
+
+Search Wikipedia for `something`.
+
+<a name="xkcd"></a>
+## xkcd
+
+	!!xkcd [id]
+
+Returns the xkcd with id `id` or a random one.
+
+	!!xkcd new
+
+Returns the latest xkcd.
+
+<a name="youtube"></a>
+## youtube
+
+	!!youtube stuff
+
+Search YouTube for `stuff`.
+
+<a name="zalgo"></a>
+## zalgo
+
+	!!zalgo HORROR
+
+H̸̡̪̯ͨ͊̽̅̾̎Ȩ̬̩̾͛ͪ̈́̀́͘ ̶̧̨̱̹̭̯ͧ̾ͬC̷̙̲̝͖ͭ̏ͥͮ͟Oͮ͏̮̪̝͍M̲̖͊̒ͪͩͬ̚̚͜Ȇ̴̟̟͙̞ͩ͌͝S̨̥̫͎̭ͯ̿̔̀ͅ http://stackoverflow.com/a/1732454/1216976
