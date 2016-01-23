@@ -1,13 +1,15 @@
 So, you want to run the bot. Getting it running is easy enough (see the [readme](https://github.com/Zirak/SO-ChatBot#running-the-bot)), but what about other things? Note that most of these operations require a basic literacy of js and your browser's js console.
 
 ### Changing the invocation pattern ###
-By default, you get the bot's attention by prepending a message with `!!`, which is stored in `bot.invocationPattern` . Change that to whatever you wish, e.g.
+By default, you get the bot's attention by prepending a message with `!!`, which is stored in `bot.config.pattern` . Change that to whatever you wish, e.g.
 
 ```javascript
-bot.invocationPattern = 'beer!'
+bot.config.pattern = 'beer!'
 ```
 
 To get the bot's attention by prepending the message with `beer!`
+
+In general you'll want to keep configs in, well, `bot.config`. While it's supposed to auto-save, remember to `bot.memory.save('config')`.
 
 ### Saving and loading memory ###
 The bot "remembers" things by storing them in `localStorage`, abstracted with `bot.memory`. Getting a full memory dump is pretty straightforward:
