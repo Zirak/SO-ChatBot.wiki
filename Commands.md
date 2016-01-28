@@ -342,7 +342,7 @@ Mustachifies a user via http://mustachify.me/.
 
 	!!nudge intervalInMinutes [message]
 
-Tell the bot to send you `message` after `intervanInMinutes` minutes. Replies with a nudge id, so that it may be removed with:
+Tell the bot to send you `message` after `intervalInMinutes` minutes. Replies with a nudge id, so that it may be removed with:
 
 	!!nudge remove id
 
